@@ -58,7 +58,7 @@ private void appendToDisplay(String digit) {
         jButton15 = new javax.swing.JButton();
         jButton16 = new javax.swing.JButton();
         jTextField1 = new javax.swing.JTextField();
-
+        jTextField1.setEditable(false);
         jButton1.setText("9");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
@@ -182,8 +182,9 @@ private void appendToDisplay(String digit) {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
-appendToDisplay("7");         // TODO add your handling code here:
+appendToDisplay("7");             // TODO add your handling code here:
     }//GEN-LAST:event_jButton7ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
@@ -228,6 +229,7 @@ double number = Double.parseDouble(jTextField1.getText());
      calculator.setOperator("*"); 
      freshStart = true; // TODO add your handling code here:
     }//GEN-LAST:event_jButton14ActionPerformed
+
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
         // TODO add your handling code here:
