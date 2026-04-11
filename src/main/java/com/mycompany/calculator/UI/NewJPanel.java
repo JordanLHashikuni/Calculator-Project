@@ -30,6 +30,18 @@ private void appendToDisplay(String digit) {
     // logic goes here
 }
 
+private void bindKey(String keyStroke, String name, Runnable action) {
+    getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(keyStroke), name
+    );
+
+    getActionMap().put(name, new AbstractAction() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            action.run();
+        }
+    });
+}
+
 
     private void performCalculation() {
         double secondOperand = Double.parseDouble(jTextField1.getText());
@@ -48,6 +60,36 @@ private void appendToDisplay(String digit) {
              performCalculation();
             }
         });
+  for (int i =0; i<=9; i++){
+      String digit = String.valueOf(i);
+      bindKey(digit,"digit"+ digit,() -> appendToDisplay(digit));
+  }
+
+  bindKey("+","add",() -> jButton16ActionPerformed(null));
+  bindKey("-","subtract",() -> jButton15ActionPerformed(null));
+  bindKey("*","multiply",() -> jButton14ActionPerformed(null));
+  bindKey("/","divide",() -> jButton13ActionPerformed(null));
+
+  bindKey(".", "decimal", () -> {
+            if (!jTextField1.getText().contains(".")) {
+                appendToDisplay(".");
+            }
+        });
+  bindKey("BACK_SPACE", "delete", () ->{
+      String text = jTextField1.getText();
+      if(!text.isEmpty()){
+          jTextField1.setText(text.substring(0, text.length() -1));
+      }
+  });
+
+
+  bindKey("ESCAPE", "clear", () -> {
+      jTextField1.setText("");
+      calculator = new Calculator(); // reset state
+      freshStart = true;
+        });
+
+
     }
 
     /**
@@ -80,7 +122,7 @@ private void appendToDisplay(String digit) {
         jButton17 = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(153, 153, 153));
-        jTextField1.setEditable(false);
+
         jButton1.setText("9");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
@@ -113,6 +155,11 @@ private void appendToDisplay(String digit) {
 
         jButton11.setText("=");
         jButton11.addActionListener(this::jButton11ActionPerformed);
+        jButton11.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                jButton11KeyPressed(evt);
+            }
+        });
 
         Comma.setText(".");
         Comma.addActionListener(this::CommaActionPerformed);
@@ -137,6 +184,7 @@ private void appendToDisplay(String digit) {
 
         jButton17.setBackground(new java.awt.Color(255, 153, 0));
         jButton17.setText("D");
+        jButton17.addActionListener(this::jButton17ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -309,12 +357,21 @@ appendToDisplay("0");         // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
-        // TODO add your handling code here:
+        jTextField1.setText("");
+        calculator = new Calculator(); // reset state
+        freshStart = true;  // TODO add your handling code here:
     }//GEN-LAST:event_jButton12ActionPerformed
 
     private void jButton11KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jButton11KeyPressed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton11KeyPressed
+
+    private void jButton17ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton17ActionPerformed
+       String text = jTextField1.getText();
+    if (!text.isEmpty()) {
+        jTextField1.setText(text.substring(0, text.length() - 1));
+    } // TODO add your handling code here:
+    }//GEN-LAST:event_jButton17ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
